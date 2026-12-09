@@ -6,8 +6,8 @@ const links = [
 <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
     <a href="/" class="flex items-center gap-3" aria-label="PT Awan Cipta Guna - Beranda">
-      <img src="/images/logo-awan-cipta-guna.jfif" alt="Logo PT Awan Cipta Guna" class="h-10 w-10 rounded-lg object-contain" />
-      <span class="leading-tight"><strong class="block text-sm font-black tracking-tight text-[#14213d] sm:text-base">AWAN CIPTA GUNA</strong><small class="text-[10px] font-semibold tracking-[.18em] text-indigo-600">EDUCATION & TECHNOLOGY</small></span>
+      <img src="/images/logo-awan-cipta-guna.jfif" alt="Logo PT Awan Cipta Guna" class="h-14 w-14 rounded-lg object-contain" />
+      <span class="leading-tight"><strong class="block text-sm font-black tracking-tight text-[#12479b] sm:text-base">AWAN CIPTA GUNA</strong><small class="text-[10px] font-semibold tracking-[.18em] text-indigo-600">EDUCATION & TECHNOLOGY</small></span>
     </a>
     <nav class="hidden items-center gap-8 md:flex">
       {links.map(([label, href]) => <a href={href} class={`text-sm font-semibold transition hover:text-indigo-600 ${Astro.url.pathname === href ? 'text-indigo-600' : 'text-slate-600'}`}>{label}</a>)}
