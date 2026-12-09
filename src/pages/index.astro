@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('news', ({ data }) => !data.draft)).sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0,3);
+---
+<BaseLayout>
+  <Header />
+  <main>
+    <section class="relative isolate overflow-hidden bg-[#101a35]">
+      <div class="absolute -right-40 -top-40 -z-10 h-[34rem] w-[34rem] rounded-full bg-indigo-500/20 blur-3xl"></div>
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-28 lg:px-8">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-indigo-300/30 bg-indigo-300/10 px-4 py-2 text-xs font-bold tracking-wide text-indigo-200"><span class="h-2 w-2 rounded-full bg-cyan-300"></span> EDUCATION • TECHNOLOGY • INNOVATION</span>
+          <h1 class="mt-7 text-4xl font-black leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">Membangun Kompetensi Digital untuk <span class="text-cyan-300">Masa Depan.</span></h1>
+          <p class="mt-6 max-w-xl text-base leading-8 text-slate-300">PT. Awan Cipta Guna hadir melalui jasa pendidikan komputer, teknologi informasi, dan komunikasi untuk mendukung peningkatan keterampilan di era digital.</p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row"><a href="/layanan" class="rounded-full bg-indigo-500 px-7 py-4 text-center text-sm font-bold text-white shadow-xl shadow-indigo-950/40 transition hover:bg-indigo-400">Jelajahi Layanan <span aria-hidden="true">→</span></a><a href="/tentang" class="rounded-full border border-white/20 px-7 py-4 text-center text-sm font-bold text-white transition hover:bg-white/10">Kenali Perusahaan</a></div>
+          <div class="mt-12 flex flex-wrap gap-8 border-t border-white/10 pt-7 text-sm text-slate-300"><div><strong class="block text-2xl text-white">IT</strong><span>Pendidikan Komputer</span></div><div><strong class="block text-2xl text-white">ICT</strong><span>Teknologi & Komunikasi</span></div><div><strong class="block text-2xl text-white">Skill</strong><span>Kompetensi Digital</span></div></div>
+        </div>
+        <div class="relative">
+          <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-cyan-400/20 to-indigo-500/20 blur-2xl"></div>
+          <div class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 p-3 shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85" alt="Peserta mengikuti pelatihan komputer dan teknologi digital" class="h-[420px] w-full rounded-[1.5rem] object-cover" />
+            <div class="absolute bottom-8 left-8 right-8 rounded-2xl border border-white/20 bg-[#101a35]/85 p-5 backdrop-blur"><p class="text-xs font-bold tracking-widest text-cyan-300">OUR COMMITMENT</p><p class="mt-2 text-lg font-bold text-white">Belajar. Bertumbuh. Berdaya di era digital.</p></div>
+          </div>
+          <div class="absolute -left-8 top-12 hidden rounded-2xl bg-white p-4 shadow-xl sm:block"><span class="text-xs font-semibold text-slate-500">Fokus utama</span><strong class="mt-1 block text-sm text-[#14213d]">Digital Skills</strong></div>
+        </div>
+      </div>
+    </section>
+    <section class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center"><span class="text-xs font-black tracking-[.2em] text-indigo-600">TENTANG KAMI</span><h2 class="mt-4 text-3xl font-black tracking-tight text-[#14213d] sm:text-4xl">Pendidikan teknologi yang relevan dengan kebutuhan zaman.</h2><p class="mt-5 leading-8 text-slate-600">Kami berfokus pada pengembangan pengetahuan dan keterampilan komputer serta pemanfaatan teknologi informasi dan komunikasi secara produktif.</p></div>
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {[
+          ['01','Pembelajaran Terarah','Materi pembelajaran disusun untuk membantu peserta memahami konsep dan penerapan teknologi.'],
+          ['02','Kompetensi Praktis','Mendorong pengalaman belajar yang aplikatif, relevan, dan berorientasi pada keterampilan.'],
+          ['03','Adaptif terhadap Teknologi','Mengikuti perkembangan teknologi informasi dan komunikasi serta kebutuhan dunia digital.']
+        ].map(([n,t,d]) => <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"><span class="text-sm font-black text-indigo-500">{n} / 03</span><h3 class="mt-7 text-xl font-extrabold text-[#14213d]">{t}</h3><p class="mt-3 text-sm leading-7 text-slate-600">{d}</p></article>)}
+      </div>
+    </section>
+    <section class="bg-indigo-50/70 py-20"><div class="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-2 md:items-center lg:px-8"><div><span class="text-xs font-black tracking-[.2em] text-indigo-600">LAYANAN KAMI</span><h2 class="mt-4 text-3xl font-black tracking-tight text-[#14213d] sm:text-4xl">Tingkatkan kemampuan digital Anda.</h2><p class="mt-5 leading-8 text-slate-600">Layanan pendidikan komputer yang dapat dikembangkan sesuai kebutuhan individu, institusi pendidikan, organisasi, maupun dunia usaha.</p><a href="/layanan" class="mt-7 inline-flex rounded-full bg-[#14213d] px-6 py-3 text-sm font-bold text-white hover:bg-indigo-700">Lihat semua layanan →</a></div><div class="grid grid-cols-2 gap-4"><div class="rounded-3xl bg-white p-6 shadow-sm"><span class="text-3xl">⌨️</span><h3 class="mt-5 font-extrabold">Komputer</h3><p class="mt-2 text-sm leading-6 text-slate-500">Dasar komputer dan aplikasi produktivitas.</p></div><div class="mt-8 rounded-3xl bg-[#14213d] p-6 text-white shadow-sm"><span class="text-3xl">🌐</span><h3 class="mt-5 font-extrabold">Teknologi Informasi</h3><p class="mt-2 text-sm leading-6 text-slate-300">Pemanfaatan teknologi dan sistem digital.</p></div><div class="rounded-3xl bg-[#dff7fb] p-6"><span class="text-3xl">💡</span><h3 class="mt-5 font-extrabold">Literasi Digital</h3><p class="mt-2 text-sm leading-6 text-slate-600">Kecakapan dan pemahaman digital.</p></div><div class="mt-8 rounded-3xl bg-white p-6 shadow-sm"><span class="text-3xl">📡</span><h3 class="mt-5 font-extrabold">Komunikasi</h3><p class="mt-2 text-sm leading-6 text-slate-500">Teknologi informasi dan komunikasi.</p></div></div></div></section>
+    <section class="mx-auto max-w-7xl px-5 py-20 lg:px-8"><div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><span class="text-xs font-black tracking-[.2em] text-indigo-600">WAWASAN DIGITAL</span><h2 class="mt-3 text-3xl font-black text-[#14213d]">Berita & Artikel Terbaru</h2></div><a href="/berita" class="text-sm font-bold text-indigo-600 hover:text-indigo-800">Lihat semua artikel →</a></div>
+      <div class="mt-9 grid gap-6 md:grid-cols-3">
+        {posts.map(post => <a href={`/berita/${post.id}/`} class="group overflow-hidden rounded-3xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-xl"><img src={post.data.cover || '/images/article-default.svg'} alt={post.data.title} class="h-48 w-full object-cover" /><div class="p-6"><span class="text-xs font-bold text-indigo-600">{post.data.category} · {post.data.pubDate.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</span><h3 class="mt-3 text-lg font-extrabold leading-snug text-[#14213d] group-hover:text-indigo-600">{post.data.title}</h3><p class="mt-3 line-clamp-3 text-sm leading-7 text-slate-500">{post.data.description}</p></div></a>)}
+      </div>
+    </section>
+    <section class="px-5 pb-20"><div class="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-r from-indigo-600 to-[#14213d] px-7 py-12 text-center sm:px-12"><h2 class="text-3xl font-black text-white">Mari bertumbuh bersama teknologi.</h2><p class="mx-auto mt-4 max-w-2xl leading-7 text-indigo-100">Diskusikan kebutuhan pendidikan komputer dan pengembangan kompetensi digital bersama tim PT. Awan Cipta Guna.</p><a href="/kontak" class="mt-7 inline-flex rounded-full bg-white px-7 py-4 text-sm font-extrabold text-indigo-700 hover:bg-cyan-50">Konsultasikan Kebutuhan Anda →</a></div></section>
+  </main>
+  <Footer />
+</BaseLayout>

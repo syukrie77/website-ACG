@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'; import Header from '../../components/Header.astro'; import Footer from '../../components/Footer.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+ const posts = await getCollection('news', ({data}) => !data.draft);
+ return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const title = post.data.seoTitle || `${post.data.title} | PT. Awan Cipta Guna`;
+const description = post.data.seoDescription || post.data.description;
+---
+<BaseLayout title={title} description={description} image={post.data.cover || '/images/og-default.svg'}>
+<Header/><main><article class="mx-auto max-w-4xl px-5 py-14"><a href="/berita" class="text-sm font-bold text-indigo-600">← Kembali ke Berita</a><div class="mt-8"><span class="text-xs font-bold uppercase tracking-wider text-indigo-600">{post.data.category}</span><h1 class="mt-4 text-3xl font-black leading-tight tracking-tight text-[#14213d] sm:text-5xl">{post.data.title}</h1><p class="mt-5 text-sm text-slate-500">Dipublikasikan {post.data.pubDate.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})} · {post.data.author}</p></div><img src={post.data.cover || '/images/article-default.svg'} alt={post.data.title} class="mt-9 max-h-[480px] w-full rounded-3xl object-cover"/><div class="prose mt-10 max-w-none"><Content/></div></article></main><Footer/>
+</BaseLayout>

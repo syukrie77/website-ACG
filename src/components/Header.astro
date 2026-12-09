@@ -1,0 +1,31 @@
+---
+const links = [
+  ['Beranda', '/'], ['Tentang Kami', '/tentang'], ['Layanan', '/layanan'], ['Berita', '/berita'], ['Kontak', '/kontak']
+];
+---
+<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+    <a href="/" class="flex items-center gap-3" aria-label="PT Awan Cipta Guna - Beranda">
+      <img src="/images/logo-awan-cipta-guna.jfif" alt="Logo PT Awan Cipta Guna" class="h-10 w-10 rounded-lg object-contain" />
+      <span class="leading-tight"><strong class="block text-sm font-black tracking-tight text-[#14213d] sm:text-base">AWAN CIPTA GUNA</strong><small class="text-[10px] font-semibold tracking-[.18em] text-indigo-600">EDUCATION & TECHNOLOGY</small></span>
+    </a>
+    <nav class="hidden items-center gap-8 md:flex">
+      {links.map(([label, href]) => <a href={href} class={`text-sm font-semibold transition hover:text-indigo-600 ${Astro.url.pathname === href ? 'text-indigo-600' : 'text-slate-600'}`}>{label}</a>)}
+    </nav>
+    <a href="/kontak" class="hidden rounded-full bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-indigo-700 md:inline-flex">Hubungi Kami <span aria-hidden="true">↗</span></a>
+    <button id="menu-toggle" class="rounded-xl border border-slate-200 p-2 text-slate-700 md:hidden" aria-label="Buka menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav id="mobile-menu" class="hidden border-t border-slate-100 bg-white px-5 py-4 md:hidden">
+    {links.map(([label, href]) => <a href={href} class="block rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-indigo-50">{label}</a>)}
+    <a href="/kontak" class="mt-2 block rounded-lg bg-indigo-600 px-3 py-3 text-center text-sm font-bold text-white">Hubungi Kami</a>
+  </nav>
+</header>
+<script>
+  const toggle = document.querySelector('#menu-toggle');
+  const menu = document.querySelector('#mobile-menu');
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    menu?.classList.toggle('hidden');
+  });
+</script>
