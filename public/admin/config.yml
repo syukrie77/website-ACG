@@ -3,8 +3,8 @@ backend:
   turbo_site_id: 6ba77fd1-fad4-475c-945f-f4d68dadd16e
   branch: master
 
-site_url: https://syukrie77.github.io/website-ACG
-display_url: https://syukrie77.github.io/website-ACG
+site_url: https://awanciptaguna.biz.id
+display_url: https://awanciptaguna.biz.id
 logo_url: /images/logo-awan-cipta-guna-transparent.png
 media_folder: public/uploads
 public_folder: /uploads

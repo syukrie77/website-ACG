@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://www.domain-anda.co.id',
+  site: 'https://awanciptaguna.biz.id',
   integrations: [mdx(), sitemap()],
   vite: { plugins: [tailwindcss()] }
 });
