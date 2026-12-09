@@ -1,14 +1,13 @@
-# Ganti repo dengan username/nama-repository GitHub Anda.
 backend:
   name: github
-  repo: GITHUB_USERNAME/pt-awan-cipta-guna
-  branch: main
+  repo: syukrie77/website-ACG
+  branch: master
   base_url: https://YOUR-OAUTH-PROXY.example.com
   auth_endpoint: auth
 
-site_url: https://www.domain-anda.co.id
-display_url: https://www.domain-anda.co.id
-logo_url: /images/logo-awan-cipta-guna.jfif
+site_url: https://syukrie77.github.io/website-ACG
+display_url: https://syukrie77.github.io/website-ACG
+logo_url: /images/logo-awan-cipta-guna-transparent.png
 media_folder: public/uploads
 public_folder: /uploads
 

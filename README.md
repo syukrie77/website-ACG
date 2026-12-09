@@ -43,9 +43,9 @@ src/
 
 ## Mengaktifkan CMS
 
-1. Buat repository GitHub bernama `pt-awan-cipta-guna`, lalu push seluruh source code ke branch `main`.
+1. Gunakan repository GitHub `syukrie77/website-ACG` pada branch `master`.
 2. Edit `public/admin/config.yml`:
-   - `repo`: ganti menjadi `USERNAME_ANDA/pt-awan-cipta-guna`.
+   - `repo`: sudah diarahkan ke `syukrie77/website-ACG`.
    - `base_url`: isi URL OAuth proxy yang Anda deploy.
 3. Decap CMS dengan backend GitHub memerlukan OAuth flow. `base_url` di atas adalah endpoint OAuth proxy, bukan URL website biasa. Siapkan OAuth proxy/serverless function yang menggunakan GitHub OAuth App, lalu set callback URL sesuai penyedia hosting. Simpan `client_secret` hanya di environment variables server, jangan di file frontend atau repository.
 4. Deploy website terlebih dahulu. Setelah OAuth proxy aktif, buka `https://domain-anda/admin/` dan login dengan GitHub.
