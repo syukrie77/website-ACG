@@ -1,9 +1,7 @@
 backend:
-  name: github
-  repo: syukrie77/website-ACG
+  name: turbo-github
+  turbo_site_id: f4eb2f38-e562-44c4-b4b1-69a88efc891d
   branch: master
-  base_url: https://YOUR-OAUTH-PROXY.example.com
-  auth_endpoint: auth
 
 site_url: https://syukrie77.github.io/website-ACG
 display_url: https://syukrie77.github.io/website-ACG

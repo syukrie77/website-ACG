@@ -44,14 +44,12 @@ src/
 ## Mengaktifkan CMS
 
 1. Gunakan repository GitHub `syukrie77/website-ACG` pada branch `master`.
-2. Edit `public/admin/config.yml`:
-   - `repo`: sudah diarahkan ke `syukrie77/website-ACG`.
-   - `base_url`: isi URL OAuth proxy yang Anda deploy.
-3. Decap CMS dengan backend GitHub memerlukan OAuth flow. `base_url` di atas adalah endpoint OAuth proxy, bukan URL website biasa. Siapkan OAuth proxy/serverless function yang menggunakan GitHub OAuth App, lalu set callback URL sesuai penyedia hosting. Simpan `client_secret` hanya di environment variables server, jangan di file frontend atau repository.
-4. Deploy website terlebih dahulu. Setelah OAuth proxy aktif, buka `https://domain-anda/admin/` dan login dengan GitHub.
+2. Buat site di Decap Turbo, hubungkan repository `syukrie77/website-ACG`, gunakan branch `master`, lalu catat Site ID.
+3. Edit `public/admin/config.yml` dan isi `turbo_site_id` dengan Site ID dari dashboard Decap Turbo.
+4. Deploy website terlebih dahulu, lalu buka halaman `/admin/` dan login dengan Decap Turbo.
 5. CMS menyimpan artikel ke `src/content/news/` dan media ke `public/uploads/`. Perubahan di branch akan memicu build/deploy otomatis bila integrasi Git provider sudah diaktifkan.
 
-**Catatan:** Decap CMS tidak menyediakan server OAuth GitHub mandiri di dalam paket frontend ini. Konfigurasi OAuth proxy merupakan langkah deployment yang wajib untuk autentikasi GitHub. Untuk Netlify, opsi Git Gateway hanya digunakan bila masih tersedia/diaktifkan pada akun dan proyek Anda; jangan menganggapnya aktif secara default.
+**Catatan:** Decap Turbo menyediakan autentikasi hosted dan proxy GitHub. Paket Free mendukung satu site dan satu editor dengan batas penggunaan bulanan.
 
 ## Deploy ke Netlify
 
